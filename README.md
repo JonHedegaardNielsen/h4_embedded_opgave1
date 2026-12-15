@@ -1,13 +1,17 @@
+# Dokumentation – Opgave 1
 
-# opgave1
+Vi starter med funktionen `setupTimer`, hvor tiden sættes til 15.624 ticks. Det svarer til ét sekund i realtid.
 
-## Structure
+Funktionen `uart_init` initialiserer UART.
 
-| Path                       | Purpose                                                                                                                             |
-|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| _build                     | The [CMake build tree](https://cmake.org/cmake/help/latest/manual/cmake.1.html#introduction-to-cmake-buildsystems), can be deleted. |
-| cmake                      | Generated [CMake](https://cmake.org/) files. May be deleted if user.cmake has not been added                                        |
-| .vscode                    | See [VSCode](https://code.visualstudio.com/docs/getstarted/settings)                                                                |
-| .vscode/settings.json      | Workspace specific settings                                                                                                         |
-| .vscode/opgave1.mplab.json | The MPLAB project file, should not be deleted                                                                                       |
-| out                        | Final build artifacts                                                                                                               |
+Funktionen `uart_getchar` venter på input fra UART og returnerer det indtastede tegn.
+
+Koden nedenfor kontrollerer, om tegnet er et bogstav. Hvis det er et bogstav, skifter den mellem store og små bogstaver:
+
+```c
+if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+    c ^= 0x20;
+}
+```
+
+Til sidst skriver funktionen `uart_putchar` tegnet ud via UART0.
